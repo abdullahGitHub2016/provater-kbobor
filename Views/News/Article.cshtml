@@ -1,0 +1,47 @@
+@model Article
+@{
+    ViewData["Title"] = Model.Title;
+    var related = ViewBag.Related as List<Article> ?? new();
+}
+
+<div class="article-layout">
+  <article class="article-body">
+    <div class="article-meta-top">
+      <a href="/News/Category/@Model.Category" class="tag">@Model.Category</a>
+      @if (Model.IsBreaking) { <span class="breaking-badge">ব্রেকিং</span> }
+    </div>
+    <h1 class="article-title">@Model.Title</h1>
+    <p class="article-excerpt">@Model.Excerpt</p>
+    <div class="article-info">
+      <strong>@Model.Author</strong>
+      &middot; @Model.PublishedAt.ToString("dd MMMM yyyy, HH:mm")
+      &middot; @Model.ViewCount.ToString("N0") বার পঠিত
+    </div>
+    <div class="article-img-placeholder"></div>
+    <div class="article-text">
+      @foreach (var para in Model.Body.Split('\n', StringSplitOptions.RemoveEmptyEntries))
+      { <p>@para</p> }
+    </div>
+    <div class="share-bar">
+      <span>শেয়ার করুন:</span>
+      <a href="https://www.facebook.com/sharer/sharer.php?u=@(Context.Request.Path)" target="_blank">ফেসবুক</a>
+      <a href="https://twitter.com/intent/tweet?text=@Uri.EscapeDataString(Model.Title)" target="_blank">টুইটার</a>
+    </div>
+  </article>
+
+  <aside class="sidebar">
+    @if (related.Any())
+    {
+      <div class="sidebar-box">
+        <div class="sidebar-head">সম্পর্কিত খবর</div>
+        @foreach (var a in related)
+        {
+          <div class="sidebar-item">
+            <a href="/News/Article/@a.Slug" class="sidebar-title">@a.Title</a>
+            <div class="meta">@a.PublishedAt.ToString("dd MMM, HH:mm")</div>
+          </div>
+        }
+      </div>
+    }
+  </aside>
+</div>

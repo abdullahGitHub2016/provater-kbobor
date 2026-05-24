@@ -1,0 +1,109 @@
+@{
+    ViewData["Title"] = "প্রচ্ছদ";
+    var featured = ViewBag.Featured as List<Article> ?? new();
+    var breaking = ViewBag.Breaking as List<Article> ?? new();
+    var latest   = ViewBag.Latest   as List<Article> ?? new();
+    var mostRead = ViewBag.MostRead as List<Article> ?? new();
+    var sports   = ViewBag.Sports   as List<Article> ?? new();
+}
+
+@if (breaking.Any())
+{
+  <div class="ticker-bar">
+    <span class="ticker-label">সর্বশেষ</span>
+    <div class="ticker-track">
+      <div class="ticker-inner">
+        @foreach (var b in breaking)
+        { <span>@b.Title</span> }
+        @foreach (var b in breaking)
+        { <span>@b.Title</span> }
+      </div>
+    </div>
+  </div>
+}
+
+<div class="home-grid">
+  <div class="main-col">
+    @if (featured.Any())
+    {
+      var hero = featured.First();
+      <div class="hero-card">
+        <div class="hero-img-placeholder"></div>
+        <div class="hero-body">
+          <span class="tag">@hero.Category</span>
+          <h1><a href="/News/Article/@hero.Slug">@hero.Title</a></h1>
+          <p>@hero.Excerpt</p>
+          <div class="meta">@hero.Author &middot; @TimeAgo(hero.PublishedAt)</div>
+        </div>
+      </div>
+      <div class="sub-grid">
+        @foreach (var a in featured.Skip(1))
+        {
+          <div class="sub-card">
+            <div class="sub-img-placeholder"></div>
+            <div class="sub-body">
+              <span class="tag-sm">@a.Category</span>
+              <h3><a href="/News/Article/@a.Slug">@a.Title</a></h3>
+              <div class="meta">@TimeAgo(a.PublishedAt)</div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+
+    <div class="section-head"><span>সর্বশেষ খবর</span></div>
+    <div class="latest-list">
+      @foreach (var a in latest)
+      {
+        <div class="latest-item">
+          <div class="latest-img-placeholder"></div>
+          <div>
+            <span class="tag-sm">@a.Category</span>
+            <h4><a href="/News/Article/@a.Slug">@a.Title</a></h4>
+            <div class="meta">@a.Author &middot; @TimeAgo(a.PublishedAt)</div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <aside class="sidebar">
+    <div class="sidebar-box">
+      <div class="sidebar-head">সর্বাধিক পঠিত</div>
+      @{ int rank = 1; }
+      @foreach (var a in mostRead)
+      {
+        <div class="sidebar-item">
+          <span class="rank">@(rank++)</span>
+          <div>
+            <a href="/News/Article/@a.Slug" class="sidebar-title">@a.Title</a>
+            <div class="meta">@a.ViewCount.ToString("N0") বার পঠিত</div>
+          </div>
+        </div>
+      }
+    </div>
+
+    @if (sports.Any())
+    {
+      <div class="sidebar-box">
+        <div class="sidebar-head">খেলাধুলা</div>
+        @foreach (var a in sports)
+        {
+          <div class="sidebar-item">
+            <a href="/News/Article/@a.Slug" class="sidebar-title">@a.Title</a>
+            <div class="meta">@TimeAgo(a.PublishedAt)</div>
+          </div>
+        }
+      </div>
+    }
+  </aside>
+</div>
+
+@functions {
+    string TimeAgo(DateTime dt) {
+        var diff = DateTime.UtcNow - dt;
+        if (diff.TotalMinutes < 60) return $"{(int)diff.TotalMinutes} মিনিট আগে";
+        if (diff.TotalHours < 24)  return $"{(int)diff.TotalHours} ঘণ্টা আগে";
+        return $"{(int)diff.TotalDays} দিন আগে";
+    }
+}

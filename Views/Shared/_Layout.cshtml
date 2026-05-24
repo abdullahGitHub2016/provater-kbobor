@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@ViewData["Title"] - প্রভাতের খবর</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;700&family=Noto+Sans+Bengali:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+  <div id="topbar">
+    <span>@DateTime.Now.ToString("dddd, dd MMMM yyyy")</span>
+    <div>
+      <a href="#">ই-পেপার</a>
+      <a href="#">বিজ্ঞাপন</a>
+      <a href="#">যোগাযোগ</a>
+    </div>
+  </div>
+
+  <header>
+    <div class="container header-inner">
+      <a href="/" class="logo">প্রভাতের খবর</a>
+      <form action="/News/Search" method="get" class="search-form">
+        <input name="q" placeholder="খবর খুঁজুন..." value="@ViewData["SearchQ"]" />
+        <button type="submit">খুঁজুন</button>
+      </form>
+    </div>
+    <nav>
+      <div class="container nav-inner">
+        <a href="/">প্রচ্ছদ</a>
+        <a href="/News/Category/বাংলাদেশ">বাংলাদেশ</a>
+        <a href="/News/Category/রাজনীতি">রাজনীতি</a>
+        <a href="/News/Category/আন্তর্জাতিক">আন্তর্জাতিক</a>
+        <a href="/News/Category/অর্থনীতি">অর্থনীতি</a>
+        <a href="/News/Category/খেলাধুলা">খেলাধুলা</a>
+        <a href="/News/Category/বিনোদন">বিনোদন</a>
+        <a href="/News/Category/তথ্যপ্রযুক্তি">তথ্যপ্রযুক্তি</a>
+        <a href="/News/Category/স্বাস্থ্য">স্বাস্থ্য</a>
+        <a href="/News/Category/মতামত">মতামত</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="container main-content">
+    @RenderBody()
+  </div>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-logo">প্রভাতের খবর</div>
+        <p>বাংলাদেশের শীর্ষস্থানীয় জাতীয় দৈনিক পত্রিকা।</p>
+      </div>
+      <div>
+        <h4>বিভাগ</h4>
+        <ul>
+          <li><a href="/News/Category/বাংলাদেশ">বাংলাদেশ</a></li>
+          <li><a href="/News/Category/অর্থনীতি">অর্থনীতি</a></li>
+          <li><a href="/News/Category/খেলাধুলা">খেলাধুলা</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>সেবা</h4>
+        <ul>
+          <li><a href="#">ই-পেপার</a></li>
+          <li><a href="#">নিউজলেটার</a></li>
+          <li><a href="#">RSS ফিড</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; @DateTime.Now.Year প্রভাতের খবর। সর্বস্বত্ব সংরক্ষিত।</p>
+    </div>
+  </footer>
+</body>
+</html>

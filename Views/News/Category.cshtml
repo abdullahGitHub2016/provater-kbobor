@@ -1,0 +1,34 @@
+@model List<Article>
+@{
+    ViewData["Title"] = ViewBag.Category + " - প্রভাতের খবর";
+    int total = ViewBag.Total, page = ViewBag.Page, pageSize = ViewBag.PageSize;
+    int totalPages = (int)Math.Ceiling((double)total / pageSize);
+}
+
+<h2 class="page-heading">@ViewBag.Category</h2>
+<p class="meta">মোট @total টি খবর পাওয়া গেছে</p>
+
+<div class="card-grid">
+  @foreach (var a in Model)
+  {
+    <div class="news-card">
+      <div class="card-img-placeholder"></div>
+      <div class="card-body">
+        <span class="tag-sm">@a.Category</span>
+        <h3><a href="/News/Article/@a.Slug">@a.Title</a></h3>
+        <p>@a.Excerpt</p>
+        <div class="meta">@a.Author &middot; @a.PublishedAt.ToString("dd MMM, HH:mm")</div>
+      </div>
+    </div>
+  }
+</div>
+
+@if (totalPages > 1)
+{
+  <div class="pagination">
+    @for (int i = 1; i <= totalPages; i++)
+    {
+      <a href="/News/Category/@ViewBag.Category?page=@i" class="@(i == page ? "active" : "")">@i</a>
+    }
+  </div>
+}
